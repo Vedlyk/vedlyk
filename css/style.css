@@ -1,0 +1,190 @@
+/* ============================================
+   BRIX STUDIO — Loading Page & Landing
+   ============================================ */
+
+/* --- Reset & Base --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #f0f0f0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* --- Splash Screen --- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.splash.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --- Logo Animation --- */
+.splash__logo {
+  opacity: 0;
+  transform: scale(0.8);
+  animation: logo-reveal 0.8s ease-out 0.3s forwards;
+}
+
+.splash__logo img {
+  width: clamp(180px, 40vw, 320px);
+  height: auto;
+}
+
+@keyframes logo-reveal {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* --- Loading Bar --- */
+.splash__loader {
+  width: 200px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  margin-top: 2rem;
+  border-radius: 1px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fade-in 0.4s ease 1.0s forwards;
+}
+
+.splash__loader::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  transform-origin: left;
+  transform: scaleX(0);
+  animation: load-bar 1.8s ease-in-out 1.2s forwards;
+}
+
+@keyframes load-bar {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes fade-in {
+  to { opacity: 1; }
+}
+
+/* --- Main Content --- */
+.main {
+  transition: opacity 0.8s ease;
+  min-height: 100vh;
+}
+
+.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* --- Hero Section --- */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.03) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.hero .tagline {
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 1.5rem;
+  max-width: 500px;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.hero .cta {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.9rem 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 4px;
+  color: #f0f0f0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.hero .cta:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Reveal Animations (triggered by JS) --- */
+.main.reveal .hero h1 {
+  animation: content-up 0.8s ease-out forwards;
+}
+
+.main.reveal .hero .tagline {
+  animation: content-up 0.8s ease-out 0.2s forwards;
+}
+
+.main.reveal .hero .cta {
+  animation: content-up 0.8s ease-out 0.4s forwards;
+}
+
+@keyframes content-up {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Accessibility --- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

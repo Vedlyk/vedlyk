@@ -1,19 +1,26 @@
-<p align="center">Créateur d’expériences de jeu sur-mesure depuis 2021</p>
+# Brix Studio — Website
 
-<p align="center">
-  <img src="https://img.shields.io/badge/-YAML-000?style=for-the-badge&logo=yaml&logoColor=white" />
-  <img src="https://img.shields.io/badge/-JSON-000?style=for-the-badge&logo=json&logoColor=white" />
-  <img src="https://img.shields.io/badge/-VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" />
-  <img src="https://img.shields.io/badge/-WinSCP-509100?style=for-the-badge&logo=windows&logoColor=white" />
-  <img src="https://img.shields.io/badge/-Termius-2D2D2D?style=for-the-badge&logo=gnubash&logoColor=white" />
-  <img src="https://img.shields.io/badge/-Pterodactyl-7289DA?style=for-the-badge&logo=pterodactyl&logoColor=white" />
-  <img src="https://img.shields.io/badge/-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/-SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" />
-</p>
+Site vitrine de **Brix Studio**, un studio UGC (User Generated Content) créatif.
 
-> 🔐 Une partie de mes contributions sont sur des dépôts privés (missions freelance & entreprises), mais visibles dans mon graphique d'activité.
+## Aperçu
 
-<p align="center">
-  <img src="https://streak-stats.demolab.com/?user=vedlyk&theme=tokyonight&border_radius=10" />
-</p>
+Le site présente une page de chargement animée avec le logo Brix et une barre de progression, suivie d'une transition fluide vers la page principale.
 
+## Lancer le site
+
+Ouvrir `index.html` dans un navigateur. Aucune dépendance, aucun build nécessaire.
+
+## Structure
+
+```
+├── index.html       — Page principale
+├── css/style.css    — Styles et animations
+├── js/main.js       — Logique de transition
+└── assets/logo.svg  — Logo SVG
+```
+
+## Technologies
+
+- HTML5 / CSS3 / JavaScript vanilla
+- Google Fonts (Inter)
+- Animations CSS pures (GPU-accelerated)
